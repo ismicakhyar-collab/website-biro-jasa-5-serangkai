@@ -3,14 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
+
   <!-- SEO Dasar untuk Pencarian Google -->
-  <title>Biro Jasa 5 Serangkai | Pengurusan STNK & BPKB Kota Bandung</title>
-  <meta name="description" content="Biro Jasa 5 Serangkai melayani pengurusan STNK, BPKB, mutasi kendaraan, balik nama, dan dokumen resmi di Arcamanik, Kota Bandung. Cepat, aman, dan terpercaya.">
+  <title>Biro Jasa 5 Serangkai | Pengurusan STNK, BPKB & Mutasi Kota Bandung</title>
+  <meta name="description" content="Biro Jasa 5 Serangkai melayani pengurusan STNK, BPKB, mutasi kendaraan, balik nama, dan dokumen resmi di Arcamanik, Kota Bandung. Cepat, aman, dan transparan.">
   <meta name="keywords" content="biro jasa bandung, biro jasa arcamanik, biro jasa 5 serangkai, urus stnk bandung, mutasi kendaraan bandung, balik nama bpkb bandung">
   <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#2d5a4c">
 
-  <!-- Schema Markup agar Google Mengenali Lokasi Bisnis Lokal -->
+  <!-- Open Graph (Pratinjau WhatsApp / Facebook) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Biro Jasa 5 Serangkai | Pengurusan STNK & BPKB Kota Bandung">
+  <meta property="og:description" content="Solusi pengurusan dokumen kendaraan, mutasi, dan surat resmi di Arcamanik, Kota Bandung.">
+
+  <!-- Schema Markup LocalBusiness -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -25,137 +32,832 @@
       "postalCode": "40293",
       "addressCountry": "ID"
     },
-    "telephone": "+6282319074616"
+    "telephone": "+6282319074616",
+    "areaServed": ["Arcamanik", "Cisaranten Endah", "Ujungberung", "Antapani", "Cibiru", "Kota Bandung"],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "08:00",
+        "closes": "17:00"
+      }
+    ]
   }
   </script>
 
   <style>
     :root {
       --primary: #2d5a4c;
+      --primary-dark: #214439;
       --accent: #4a7c6d;
+      --sage-soft: #e6efe9;
       --bg: #f4f7f5;
       --text: #1f2937;
       --muted: #4b5563;
       --white: #ffffff;
+      --border: #dce5df;
+      --wa: #1ea952;
+      --wa-hover: #178c43;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      --radius: 12px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    html { scroll-behavior: smooth; }
     body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
 
-    header {
-      background-color: var(--primary);
-      color: var(--white);
-      padding: 2.5rem 1.5rem;
-      text-align: center;
-    }
-    header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
-    header p { font-size: 1.05rem; opacity: 0.9; max-width: 600px; margin: 0 auto 1.5rem; }
+    /* Container */
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
 
-    .btn-wa {
-      display: inline-block;
-      background-color: #25d366;
-      color: var(--white);
+    /* Navbar Sticky (Gaya WordPress) */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--white);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
       text-decoration: none;
-      padding: 0.75rem 1.75rem;
-      border-radius: 99px;
-      font-weight: 600;
-      transition: transform 0.2s;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 1.15rem;
     }
-    .btn-wa:hover { transform: translateY(-2px); }
-
-    main { max-width: 900px; margin: 2rem auto; padding: 0 1.25rem; }
-    .section {
-      background: var(--white);
-      border-radius: 12px;
-      padding: 1.75rem;
-      margin-bottom: 1.5rem;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-    }
-    h2 { color: var(--primary); margin-bottom: 1rem; font-size: 1.35rem; border-bottom: 2px solid var(--bg); padding-bottom: 0.5rem; }
-
-    .grid {
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: var(--white);
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-      margin-top: 1rem;
+      place-items: center;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-cta {
+      background: var(--primary);
+      color: var(--white) !important;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+    }
+    .nav-cta:hover { background: var(--primary-dark); }
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.35rem 0.6rem;
+      font-size: 1.25rem;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Hero Section + Form Cepat */
+    .hero {
+      background: linear-gradient(155deg, var(--primary) 0%, var(--accent) 100%);
+      color: var(--white);
+      padding: 3.5rem 0 4rem;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.3rem 0.85rem;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.85rem, 4vw, 2.7rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      opacity: 0.93;
+      margin-bottom: 1.5rem;
+      max-width: 540px;
+    }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 0.9rem;
+    }
+    .hero-stats strong { display: block; font-size: 1.15rem; }
+
+    /* Card Form Estimasi Cepat */
+    .quick-form {
+      background: var(--white);
+      color: var(--text);
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+    }
+    .quick-form h3 {
+      color: var(--primary);
+      font-size: 1.15rem;
+      margin-bottom: 0.25rem;
+    }
+    .quick-form small {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      font-size: 0.85rem;
+    }
+    .form-group { margin-bottom: 0.85rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
+    .form-group select,
+    .form-group input {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .btn-wa-full {
+      width: 100%;
+      border: none;
+      cursor: pointer;
+      background: var(--wa);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+    .btn-wa-full:hover { background: var(--wa-hover); }
+
+    /* Section General */
+    section { padding: 3.5rem 0; }
+    .section-alt { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-head { text-align: center; max-width: 650px; margin: 0 auto 2.25rem; }
+    .section-head h2 {
+      color: var(--primary);
+      font-size: clamp(1.45rem, 3vw, 1.9rem);
+      margin-bottom: 0.5rem;
+    }
+    .section-head p { color: var(--muted); font-size: 0.98rem; }
+
+    /* Grid Layanan */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
     }
     .card {
-      background: var(--bg);
-      padding: 1rem;
-      border-radius: 8px;
-      border-left: 4px solid var(--primary);
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, border-color 0.2s;
     }
-    .card h3 { font-size: 1.05rem; margin-bottom: 0.3rem; color: var(--primary); }
-    .card p { font-size: 0.9rem; color: var(--muted); }
+    .section-alt .card { background: var(--bg); }
+    .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--sage-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+      font-size: 1.15rem;
+    }
+    .card h3 { color: var(--primary); font-size: 1.08rem; margin-bottom: 0.4rem; }
+    .card p { font-size: 0.92rem; color: var(--muted); }
 
-    .info-list { list-style: none; }
-    .info-list li { margin-bottom: 0.6rem; }
-    .info-list strong { color: var(--primary); }
+    /* Tabs Syarat Dokumen */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .tab-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.55rem 1.05rem;
+      border-radius: 99px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+    }
+    .tab-panel {
+      display: none;
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+    }
+    .tab-panel.active { display: block; }
+    .tab-panel h3 { color: var(--primary); margin-bottom: 0.75rem; font-size: 1.15rem; }
+    .check-list { list-style: none; }
+    .check-list li {
+      position: relative;
+      padding-left: 1.6rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+    .check-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--wa);
+      font-weight: 800;
+    }
+    .note-box {
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      background: var(--sage-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: var(--primary-dark);
+    }
 
-    footer {
+    /* Alur Kerja */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.25rem;
+    }
+    .step-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
       text-align: center;
-      padding: 1.5rem;
-      font-size: 0.85rem;
+    }
+    .step-num {
+      width: 38px;
+      height: 38px;
+      margin: 0 auto 0.75rem;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+    .step-card h3 { color: var(--primary); font-size: 1rem; margin-bottom: 0.3rem; }
+    .step-card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* FAQ Accordion */
+    .faq-list { max-width: 800px; margin: 0 auto; }
+    .faq-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 1rem 1.25rem;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .faq-q span { font-size: 1.2rem; transition: transform 0.2s; }
+    .faq-item.open .faq-q span { transform: rotate(45deg); }
+    .faq-a {
+      display: none;
+      padding: 0 1.25rem 1rem;
+      font-size: 0.92rem;
       color: var(--muted);
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Info / Artikel (Gaya Blog WordPress) */
+    .blog-card .blog-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--sage-soft);
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.6rem;
+    }
+    .blog-card h3 { font-size: 1.05rem; margin-bottom: 0.45rem; }
+    .blog-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.75rem; }
+    .blog-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .blog-link:hover { text-decoration: underline; }
+
+    /* Kontak & Maps */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 1.75rem;
+      align-items: stretch;
+    }
+    .contact-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+    .info-list { list-style: none; }
+    .info-list li { margin-bottom: 0.85rem; font-size: 0.95rem; }
+    .info-list strong { color: var(--primary); display: block; font-size: 0.85rem; }
+    address { font-style: normal; }
+    .map-frame {
+      width: 100%;
+      min-height: 300px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary-dark);
+      color: rgba(255, 255, 255, 0.88);
+      padding: 2rem 0;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+
+    /* Floating WA Button */
+    .float-wa {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 999;
+      background: var(--wa);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.8rem 1.25rem;
+      border-radius: 99px;
+      box-shadow: 0 6px 20px rgba(30, 169, 82, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: transform 0.2s;
+    }
+    .float-wa:hover { transform: translateY(-3px); }
+
+    /* Responsive Mobile */
+    @media (max-width: 820px) {
+      .hero-grid, .contact-grid { grid-template-columns: 1fr; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        flex-direction: column;
+        padding: 1rem 1.25rem 1.5rem;
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      }
+      .nav-links.open { display: flex; }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>Biro Jasa 5 Serangkai</h1>
-    <p>Solusi pengurusan dokumen kendaraan dan surat resmi yang cepat, aman, dan transparan di Kota Bandung.</p>
-    <a class="btn-wa" href="https://wa.me/6282319074616?text=Halo%20Biro%20Jasa%205%20Serangkai,%20saya%20ingin%20tanya%20layanan%20pengurusan%20dokumen." target="_blank">
-      Konsultasi via WhatsApp
-    </a>
+  <!-- Navigasi Sticky -->
+  <nav class="navbar">
+    <div class="container nav-wrap">
+      <a href="#beranda" class="brand">
+        <span class="brand-badge">5S</span>
+        <span>Biro Jasa 5 Serangkai</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#layanan">Layanan</a></li>
+        <li><a href="#syarat">Syarat Dokumen</a></li>
+        <li><a href="#alur">Alur</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#info">Info</a></li>
+        <li><a href="#kontak" class="nav-cta">Hubungi Kami</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero + Form Estimasi Cepat ke WhatsApp -->
+  <header class="hero" id="beranda">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-tag">Layanan Resmi &amp; Terpercaya • Kota Bandung</span>
+        <h1>Urus STNK, BPKB &amp; Mutasi Kendaraan Tanpa Antre</h1>
+        <p>Biro Jasa 5 Serangkai membantu pengurusan dokumen kendaraan bermotor (motor &amp; mobil) dengan rincian biaya jelas di awal, aman, dan transparan.</p>
+        <div class="hero-stats">
+          <div><strong>Cepat &amp; Rapi</strong>Alur administrasi akurat</div>
+          <div><strong>Transparan</strong>Rincian biaya di awal</div>
+          <div><strong>Bandung Timur</strong>Arcamanik &amp; sekitarnya</div>
+        </div>
+      </div>
+
+      <!-- Form Kirim Pesan WA Otomatis -->
+      <div class="quick-form">
+        <h3>Cek Estimasi &amp; Konsultasi</h3>
+        <small>Pilih kebutuhan Anda, pesan WhatsApp akan terisi otomatis.</small>
+        <form id="waForm">
+          <div class="form-group">
+            <label for="layananPilih">Jenis Layanan</label>
+            <select id="layananPilih" required>
+              <option value="Perpanjangan STNK Tahunan">Perpanjangan STNK Tahunan</option>
+              <option value="Perpanjangan 5 Tahunan (Ganti Plat)">Perpanjangan 5 Tahunan (Ganti Plat)</option>
+              <option value="Balik Nama & BPKB">Balik Nama &amp; BPKB</option>
+              <option value="Mutasi Keluar / Cabut Berkas">Mutasi Keluar / Cabut Berkas</option>
+              <option value="Mutasi Masuk">Mutasi Masuk</option>
+              <option value="Duplikat STNK / BPKB Hilang atau Rusak">Duplikat STNK / BPKB Hilang atau Rusak</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="jenisKendaraan">Jenis Kendaraan</label>
+            <select id="jenisKendaraan" required>
+              <option value="Sepeda Motor">Sepeda Motor</option>
+              <option value="Mobil">Mobil</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="catatanKota">Keterangan / Daerah Tujuan (Opsional)</label>
+            <input type="text" id="catatanKota" placeholder="Contoh: Plat Bandung, mutasi ke Jakarta">
+          </div>
+          <button type="submit" class="btn-wa-full">Tanya Biaya via WhatsApp →</button>
+        </form>
+      </div>
+    </div>
   </header>
 
   <main>
-    <section class="section">
-      <h2>Layanan Kami</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>Perpanjangan STNK</h3>
-          <p>Pengurusan pajak tahunan maupun ganti plat 5 tahunan tanpa perlu antre lama.</p>
+    <!-- Section Layanan -->
+    <section id="layanan">
+      <div class="container">
+        <div class="section-head">
+          <h2>Layanan Kami</h2>
+          <p>Solusi lengkap pengurusan dokumen kendaraan bermotor dan pengiriman berkas resmi di Kota Bandung.</p>
         </div>
-        <div class="card">
-          <h3>Balik Nama & BPKB</h3>
-          <p>Proses balik nama kendaraan bermotor (motor & mobil) secara resmi dan aman.</p>
-        </div>
-        <div class="card">
-          <h3>Mutasi Keluar & Masuk</h3>
-          <p>Layanan cabut berkas, cek fisik, fiskal, hingga pengiriman berkas antar wilayah.</p>
-        </div>
-        <div class="card">
-          <h3>Dokumen Hilang / Rusak</h3>
-          <p>Pendampingan pembuatan duplikat STNK atau BPKB yang hilang atau rusak.</p>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon">1</div>
+            <h3>Perpanjangan STNK</h3>
+            <p>Pengurusan pajak tahunan maupun ganti plat 5 tahunan tanpa perlu meluangkan waktu antre di Samsat.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">2</div>
+            <h3>Balik Nama &amp; BPKB</h3>
+            <p>Proses balik nama kepemilikan kendaraan (motor &amp; mobil) secara resmi, aman, dan terpantau.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">3</div>
+            <h3>Mutasi Keluar &amp; Masuk</h3>
+            <p>Layanan cabut berkas, cek fisik, fiskal, hingga pengurusan berkas antar kota atau luar provinsi.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">4</div>
+            <h3>Dokumen Hilang / Rusak</h3>
+            <p>Pendampingan pengurusan duplikat STNK atau BPKB yang hilang maupun rusak sesuai prosedur resmi.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">5</div>
+            <h3>Pengiriman Berkas Luar Kota</h3>
+            <p>Layanan pengiriman dokumen mutasi yang aman dan rapi ke berbagai wilayah tujuan.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">6</div>
+            <h3>Konsultasi Dokumen</h3>
+            <p>Bingung dengan syarat atau denda pajak? Konsultasikan kondisi surat kendaraan Anda secara gratis.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <h2>Mengapa Memilih 5 Serangkai?</h2>
-      <ul class="info-list">
-        <li><strong>Berpengalaman:</strong> Memahami alur administrasi resmi secara akurat.</li>
-        <li><strong>Transparan:</strong> Rincian biaya jelas di awal tanpa biaya tersembunyi.</li>
-        <li><strong>Hemat Waktu:</strong> Anda cukup menyiapkan persyaratan, kami yang mengurus prosesnya.</li>
-      </ul>
+    <!-- Section Tab Syarat Dokumen -->
+    <section class="section-alt" id="syarat">
+      <div class="container">
+        <div class="section-head">
+          <h2>Syarat Dokumen</h2>
+          <p>Pilih jenis layanan di bawah ini untuk melihat daftar berkas yang perlu disiapkan.</p>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-tab="tahunan">STNK Tahunan</button>
+          <button class="tab-btn" data-tab="limatahunan">Ganti Plat 5 Thn</button>
+          <button class="tab-btn" data-tab="baliknama">Balik Nama</button>
+          <button class="tab-btn" data-tab="mutasi">Mutasi Keluar</button>
+          <button class="tab-btn" data-tab="hilang">STNK/BPKB Hilang</button>
+        </div>
+
+        <div class="tab-panel active" id="tahunan">
+          <h3>Syarat Perpanjangan STNK Tahunan</h3>
+          <ul class="check-list">
+            <li>STNK asli yang masih berlaku atau sudah jatuh tempo.</li>
+            <li>KTP asli pemilik sesuai nama di STNK (atau konsultasikan jika berbeda).</li>
+            <li>Fotokopi BPKB (jika diperlukan pada kasus tertentu).</li>
+          </ul>
+          <div class="note-box">Tip: Anda dapat mengirimkan foto STNK terlebih dahulu lewat WhatsApp untuk pengecekan awal.</div>
+        </div>
+
+        <div class="tab-panel" id="limatahunan">
+          <h3>Syarat Perpanjangan 5 Tahunan (Ganti Plat)</h3>
+          <ul class="check-list">
+            <li>STNK asli &amp; notis pajak.</li>
+            <li>BPKB asli.</li>
+            <li>KTP asli pemilik kendaraan.</li>
+            <li>Cek fisik kendaraan (gesek nomor rangka &amp; nomor mesin).</li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" id="baliknama">
+          <h3>Syarat Balik Nama Kendaraan</h3>
+          <ul class="check-list">
+            <li>STNK asli &amp; BPKB asli.</li>
+            <li>KTP asli pemilik baru.</li>
+            <li>Kwitansi pembelian bermaterai yang sudah ditandatangani.</li>
+            <li>Hasil cek fisik kendaraan.</li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" id="mutasi">
+          <h3>Syarat Mutasi Keluar (Cabut Berkas)</h3>
+          <ul class="check-list">
+            <li>STNK asli &amp; BPKB asli.</li>
+            <li>KTP asli pemilik baru sesuai alamat tujuan.</li>
+            <li>Kwitansi jual-beli bermaterai.</li>
+            <li>Cek fisik kendaraan (nomor rangka &amp; mesin).</li>
+          </ul>
+          <div class="note-box">Kami melayani pengiriman berkas mutasi keluar ke luar kota maupun luar provinsi.</div>
+        </div>
+
+        <div class="tab-panel" id="hilang">
+          <h3>Syarat Duplikat STNK / BPKB Hilang atau Rusak</h3>
+          <ul class="check-list">
+            <li>Surat keterangan kehilangan dari kepolisian setempat.</li>
+            <li>KTP asli pemilik kendaraan.</li>
+            <li>BPKB asli (untuk pengurusan STNK hilang) atau STNK asli (untuk BPKB hilang).</li>
+            <li>Cek fisik kendaraan dan syarat tambahan sesuai ketentuan Samsat.</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
-    <section class="section">
-      <h2>Alamat & Kontak</h2>
-      <ul class="info-list">
-        <li><strong>Nama Usaha:</strong> Biro Jasa 5 Serangkai</li>
-        <li><strong>Alamat:</strong> Jl. Kalilio Barat RT 03/RW 07, PT Ria No. 761, Kel. Cisaranten Endah, Kec. Arcamanik, Kota Bandung 40293</li>
-        <li><strong>WhatsApp:</strong> <a href="https://wa.me/6282319074616" target="_blank" style="color: var(--primary); text-decoration: none; font-weight: 600;">+62 823-1907-4616</a></li>
-        <li><strong>Jam Operasional:</strong> Senin – Sabtu, 08.00 – 17.00 WIB</li>
-      </ul>
+    <!-- Section Alur Kerja -->
+    <section id="alur">
+      <div class="container">
+        <div class="section-head">
+          <h2>Alur Pengurusan Mudah</h2>
+          <p>Hanya 4 langkah sederhana untuk menyelesaikan dokumen kendaraan Anda.</p>
+        </div>
+        <div class="steps">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Konsultasi &amp; Estimasi</h3>
+            <p>Kirim kebutuhan &amp; foto dokumen lewat WA untuk cek syarat serta rincian biaya.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Penyerahan Berkas</h3>
+            <p>Antar berkas ke kantor kami di Arcamanik atau atur pengiriman dokumen.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Proses Pengurusan</h3>
+            <p>Tim kami mengurus proses administrasi secara resmi dan memberikan kabar berkala.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <h3>Dokumen Selesai</h3>
+            <p>Setelah selesai, dokumen bisa diambil di kantor atau dikirim ke alamat Anda.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section FAQ Accordion -->
+    <section class="section-alt" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>Pertanyaan Umum (FAQ)</h2>
+          <p>Jawaban singkat untuk pertanyaan yang paling sering diajukan.</p>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-q">Apakah rincian biaya disampaikan di awal? <span>+</span></button>
+            <div class="faq-a">Ya, kami menyampaikan estimasi dan rincian biaya secara transparan di awal sebelum berkas diproses.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">Berapa lama proses mutasi keluar atau balik nama? <span>+</span></button>
+            <div class="faq-a">Lama pengerjaan bergantung pada jenis layanan dan antrean instansi terkait. Kami akan menginformasikan estimasi waktu saat konsultasi awal.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">Apakah bisa mengurus dokumen dari luar Kota Bandung? <span>+</span></button>
+            <div class="faq-a">Bisa. Untuk mutasi keluar atau pengiriman berkas, dokumen dapat dikirim melalui jasa ekspedisi tepercaya dan kami kembalikan setelah selesai.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">Area mana saja yang paling dekat dengan kantor? <span>+</span></button>
+            <div class="faq-a">Kantor kami berlokasi di Cisaranten Endah, Arcamanik—mudah dijangkau dari Antapani, Ujungberung, Cibiru, Riung Bandung, dan area Bandung Timur lainnya.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Info / Artikel Gaya Blog WordPress -->
+    <section id="info">
+      <div class="container">
+        <div class="section-head">
+          <h2>Info &amp; Panduan Singkat</h2>
+          <p>Tips berguna seputar administrasi kendaraan bermotor.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card blog-card">
+            <span class="blog-tag">Panduan Mutasi</span>
+            <h3>Kapan Sebaiknya Mengurus Mutasi Keluar?</h3>
+            <p>Jika Anda membeli kendaraan dari luar daerah atau pindah domisili, mutasi memudahkan pembayaran pajak tahunan di kota tempat tinggal saat ini.</p>
+            <a class="blog-link" href="#syarat">Lihat syarat mutasi →</a>
+          </article>
+          <article class="card blog-card">
+            <span class="blog-tag">Tips STNK</span>
+            <h3>Hindari Denda Keterlambatan Pajak</h3>
+            <p>Cek tanggal jatuh tempo pajak tahunan di balik STNK Anda minimal 1 minggu sebelumnya agar proses perpanjangan berjalan tenang dan tepat waktu.</p>
+            <a class="blog-link" href="#syarat">Lihat syarat STNK →</a>
+          </article>
+          <article class="card blog-card">
+            <span class="blog-tag">Keamanan Berkas</span>
+            <h3>Pastikan Nama di BPKB &amp; STNK Sudah Sesuai</h3>
+            <p>Melakukan balik nama setelah membeli kendaraan bekas membuat status kepemilikan lebih aman dan mempermudah pengurusan klaim atau dokumen hilang.</p>
+            <a class="blog-link" href="#beranda">Konsultasi sekarang →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Kontak & Google Maps -->
+    <section class="section-alt" id="kontak">
+      <div class="container">
+        <div class="section-head">
+          <h2>Alamat &amp; Kontak</h2>
+          <p>Silakan kunjungi kantor kami atau hubungi WhatsApp untuk respons cepat.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-box">
+            <address>
+              <ul class="info-list">
+                <li>
+                  <strong>Nama Usaha</strong>
+                  Biro Jasa 5 Serangkai
+                </li>
+                <li>
+                  <strong>Alamat Kantor</strong>
+                  Jl. Kalilio Barat RT 03/RW 07, PT Ria No. 761, Kel. Cisaranten Endah, Kec. Arcamanik, Kota Bandung 40293
+                </li>
+                <li>
+                  <strong>WhatsApp / Telepon</strong>
+                  <a href="https://wa.me/6282319074616" target="_blank" rel="noopener noreferrer" style="color: var(--primary); font-weight: 700; text-decoration: none;">+62 823-1907-4616</a>
+                </li>
+                <li>
+                  <strong>Jam Operasional</strong>
+                  Senin – Sabtu, 08.00 – 17.00 WIB
+                </li>
+              </ul>
+            </address>
+            <a href="https://wa.me/6282319074616?text=Halo%20Biro%20Jasa%205%20Serangkai,%20saya%20ingin%20tanya%20layanan." target="_blank" rel="noopener noreferrer" class="btn-wa-full" style="display:block; text-align:center; text-decoration:none; margin-top:1rem;">
+              Chat WhatsApp Sekarang
+            </a>
+          </div>
+          <iframe
+            class="map-frame"
+            title="Lokasi Biro Jasa 5 Serangkai Bandung"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=Jl.%20Kalilio%20Barat%20Cisaranten%20Endah%20Arcamanik%20Bandung%2040293&t=&z=15&ie=UTF8&iwloc=&output=embed">
+          </iframe>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer>
-    &copy; 2026 Biro Jasa 5 Serangkai – Kota Bandung.
+    <div class="container">
+      &copy; 2026 Biro Jasa 5 Serangkai – Kota Bandung.
+    </div>
   </footer>
 
+  <!-- Tombol WhatsApp Melayang -->
+  <a href="https://wa.me/6282319074616?text=Halo%20Biro%20Jasa%205%20Serangkai,%20saya%20ingin%20konsultasi." target="_blank" rel="noopener noreferrer" class="float-wa" aria-label="Chat WhatsApp Biro Jasa 5 Serangkai">
+    💬 Chat WA
+  </a>
+
+  <script>
+    // Toggle Menu Mobile
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // Form Estimasi Otomatis ke WhatsApp
+    document.getElementById('waForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const layanan = document.getElementById('layananPilih').value;
+      const kendaraan = document.getElementById('jenisKendaraan').value;
+      const catatan = document.getElementById('catatanKota').value.trim();
+
+      let pesan = `Halo Biro Jasa 5 Serangkai, saya ingin tanya estimasi biaya:\n- Layanan: ${layanan}\n- Kendaraan: ${kendaraan}`;
+      if (catatan) {
+        pesan += `\n- Keterangan: ${catatan}`;
+      }
+      const url = `https://wa.me/6282319074616?text=${encodeURIComponent(pesan)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    // Tabs Syarat Dokumen
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        tabPanels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Accordion FAQ
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        item.classList.toggle('open');
+      });
+    });
+  </script>
 </body>
 </html>
